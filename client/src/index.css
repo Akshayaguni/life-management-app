@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-900 text-gray-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-500 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-400;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-dark-800/60 backdrop-blur-xl border border-dark-600/50 rounded-2xl;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300;
+  }
+  .glow-border {
+    @apply border border-accent/20 shadow-lg shadow-accent/5;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-light to-neon-purple bg-clip-text text-transparent;
+  }
+  .btn-primary {
+    @apply px-4 py-2 bg-accent hover:bg-accent-dark text-white rounded-xl font-medium transition-all duration-200 hover:shadow-lg hover:shadow-accent/25 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 bg-dark-600 hover:bg-dark-500 text-gray-200 rounded-xl font-medium transition-all duration-200 active:scale-95;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl text-gray-100 placeholder-gray-500 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/25 transition-all duration-200;
+  }
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-dark-700/60 transition-all duration-200 cursor-pointer;
+  }
+  .nav-item.active {
+    @apply text-white bg-accent/10 border border-accent/20;
+  }
+  .badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-green {
+    @apply badge bg-neon-green/15 text-neon-green;
+  }
+  .badge-blue {
+    @apply badge bg-neon-blue/15 text-neon-blue;
+  }
+  .badge-purple {
+    @apply badge bg-neon-purple/15 text-neon-purple;
+  }
+  .badge-orange {
+    @apply badge bg-neon-orange/15 text-neon-orange;
+  }
+  .badge-pink {
+    @apply badge bg-neon-pink/15 text-neon-pink;
+  }
+  .badge-yellow {
+    @apply badge bg-neon-yellow/15 text-neon-yellow;
+  }
+}
+
+/* Custom animations */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 bg-dark-600 rounded-full overflow-hidden;
+}
+.progress-bar-fill {
+  @apply h-full rounded-full transition-all duration-500 ease-out;
+}
